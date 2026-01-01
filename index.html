@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چرخه آب</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #e0f7fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #0277bd;
+            font-size: 2em;
+        }
+        p {
+            font-size: 1.2em;
+            max-width: 800px;
+        }
+        .stage {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+        button {
+            background-color: #ffeb3b;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #fdd835;
+        }
+        #animation {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            margin: 20px auto;
+            background-color: #81d4fa;
+            border: 2px solid #0277bd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .sun {
+            width: 50px;
+            height: 50px;
+            background-color: #ffeb3b;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .sea {
+            width: 100%;
+            height: 50px;
+            background-color: #2196f3;
+            position: absolute;
+            bottom: 0;
+        }
+        .vapor {
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 50px;
+            opacity: 0;
+            animation: evaporate 2s infinite;
+        }
+        @keyframes evaporate {
+            0% { bottom: 50px; opacity: 1; }
+            100% { bottom: 150px; opacity: 0; }
+        }
+        .cloud {
+            width: 100px;
+            height: 50px;
+            background-color: #ffffff;
+            border-radius: 50px;
+            position: absolute;
+            top: 50px;
+            left: 100px;
+            display: none;
+        }
+        .rain {
+            width: 5px;
+            height: 20px;
+            background-color: #2196f3;
+            position: absolute;
+            top: 100px;
+            opacity: 0;
+            animation: rain 1s infinite;
+        }
+        @keyframes rain {
+            0% { top: 100px; opacity: 1; }
+            100% { top: 180px; opacity: 0; }
+        }
+        #quiz {
+            display: none;
+            margin-top: 30px;
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fffde7;
+            border-radius: 10px;
+        }
+        .option {
+            display: block;
+            margin: 10px auto;
+            width: 80%;
+        }
+        #score {
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+        .star {
+            color: #ffeb3b;
+            font-size: 2em;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5em; }
+            p { font-size: 1em; }
+            #animation { width: 100%; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>چرخه آب</h1>
+    <p>سلام بچه‌ها! امروز می‌خواهیم درباره چرخه آب یاد بگیریم. آب از دریا تبخیر می‌شود، به ابر تبدیل می‌شود و بعد باران می‌بارد!</p>
+    
+    <div id="animation">
+        <div class="sun"></div>
+        <div class="sea"></div>
+        <div class="vapor" style="left: 50px;"></div>
+        <div class="vapor" style="left: 100px; animation-delay: 0.5s;"></div>
+        <div class="vapor" style="left: 150px; animation-delay: 1s;"></div>
+        <div class="cloud" id="cloud"></div>
+        <div class="rain" id="rain1" style="left: 120px;"></div>
+        <div class="rain" id="rain2" style="left: 140px; animation-delay: 0.3s;"></div>
+        <div class="rain" id="rain3" style="left: 160px; animation-delay: 0.6s;"></div>
+    </div>
+    
+    <div class="stage">
+        <button onclick="showStage(1)">تبخیر</button>
+        <button onclick="showStage(2)">تشکیل ابر</button>
+        <button onclick="showStage(3)">بارش</button>
+        <button onclick="startQuiz()">شروع کوییز</button>
+    </div>
+    
+    <div id="description" class="stage"></div>
+    
+    <div id="quiz">
+        <div id="question1" class="question">
+            <p>سؤال ۱: آب از کجا تبخیر می‌شود؟</p>
+            <button class="option" onclick="checkAnswer(1, 'a')">الف) دریا</button>
+            <button class="option" onclick="checkAnswer(1, 'b')">ب) آسمان</button>
+            <button class="option" onclick="checkAnswer(1, 'c')">ج) کوه</button>
+            <p id="feedback1"></p>
+        </div>
+        <div id="question2" class="question" style="display:none;">
+            <p>سؤال ۲: بخار آب به چه تبدیل می‌شود؟</p>
+            <button class="option" onclick="checkAnswer(2, 'a')">الف) سنگ</button>
+            <button class="option" onclick="checkAnswer(2, 'b')">ب) ابر</button>
+            <button class="option" onclick="checkAnswer(2, 'c')">ج) درخت</button>
+            <p id="feedback2"></p>
+        </div>
+        <div id="question3" class="question" style="display:none;">
+            <p>سؤال ۳: بارش به چه شکلی است؟</p>
+            <button class="option" onclick="checkAnswer(3, 'a')">الف) باران یا برف</button>
+            <button class="option" onclick="checkAnswer(3, 'b')">ب) باد</button>
+            <button class="option" onclick="checkAnswer(3, 'c')">ج) خورشید</button>
+            <p id="feedback3"></p>
+        </div>
+        <div id="question4" class="question" style="display:none;">
+            <p>سؤال ۴: خورشید چه نقشی دارد؟</p>
+            <button class="option" onclick="checkAnswer(4, 'a')">الف) سرد کردن آب</button>
+            <button class="option" onclick="checkAnswer(4, 'b')">ب) گرم کردن آب برای تبخیر</button>
+            <button class="option" onclick="checkAnswer(4, 'c')">ج) خوردن آب</button>
+            <p id="feedback4"></p>
+        </div>
+        <div id="question5" class="question" style="display:none;">
+            <p>سؤال ۵: چرخه آب چند بار تکرار می‌شود؟</p>
+            <button class="option" onclick="checkAnswer(5, 'a')">الف) یک بار</button>
+            <button class="option" onclick="checkAnswer(5, 'b')">ب) همیشه تکرار می‌شود</button>
+            <button class="option" onclick="checkAnswer(5, 'c')">ج) فقط در تابستان</button>
+            <p id="feedback5"></p>
+        </div>
+        <button onclick="showScore()" style="display:none;" id="showScoreBtn">نمایش امتیاز</button>
+        <div id="score"></div>
+        <button onclick="resetAll()">شروع دوباره</button>
+    </div>
+
+    <script>
+        let currentStage = 0;
+        let correctAnswers = 0;
+        let currentQuestion = 1;
+        const answers = {1: 'a', 2: 'b', 3: 'a', 4: 'b', 5: 'b'};
+        
+        function showStage(stage) {
+            currentStage = stage;
+            const desc = document.getElementById('description');
+            const cloud = document.getElementById('cloud');
+            const rains = [document.getElementById('rain1'), document.getElementById('rain2'), document.getElementById('rain3')];
+            
+            if (stage === 1) {
+                desc.innerHTML = '<p>تبخیر: خورشید آب دریا را گرم می‌کند و به بخار تبدیل می‌شود.</p>';
+                cloud.style.display = 'none';
+                rains.forEach(r => { r.style.animation = 'none'; r.style.opacity = 0; });
+            } else if (stage === 2) {
+                desc.innerHTML = '<p>تشکیل ابر: بخار آب بالا می‌رود و به ابر تبدیل می‌شود.</p>';
+                cloud.style.display = 'block';
+                rains.forEach(r => { r.style.animation = 'none'; r.style.opacity = 0; });
+            } else if (stage === 3) {
+                desc.innerHTML = '<p>بارش: ابرها سنگین می‌شوند و باران می‌بارند.</p>';
+                cloud.style.display = 'block';
+                rains.forEach(r => { r.style.animation = 'rain 1s infinite'; r.style.opacity = 1; });
+            }
+        }
+        
+        function startQuiz() {
+            document.getElementById('quiz').style.display = 'block';
+            currentQuestion = 1;
+            correctAnswers = 0;
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('question' + i).style.display = i === 1 ? 'block' : 'none';
+                document.getElementById('feedback' + i).innerHTML = '';
+            }
+            document.getElementById('showScoreBtn').style.display = 'none';
+            document.getElementById('score').innerHTML = '';
+        }
+        
+        function checkAnswer(q, choice) {
+            const feedback = document.getElementById('feedback' + q);
+            if (choice === answers[q]) {
+                feedback.innerHTML = '<p style="color:green;">درست! عالی بود!</p>';
+                correctAnswers++;
+                playBeep();
+            } else {
+                feedback.innerHTML = '<p style="color:red;">غلط! دوباره فکر کن.</p>';
+            }
+            if (q < 5) {
+                currentQuestion++;
+                document.getElementById('question' + q).style.display = 'none';
+                document.getElementById('question' + currentQuestion).style.display = 'block';
+            } else {
+                document.getElementById('showScoreBtn').style.display = 'block';
+            }
+        }
+        
+        function showScore() {
+            const scoreDiv = document.getElementById('score');
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= correctAnswers ? '<span class="star">★</span>' : '<span class="star" style="color:#ccc;">☆</span>';
+            }
+            scoreDiv.innerHTML = '<p>امتیاز شما: ' + stars + '</p>';
+        }
+        
+        function resetAll() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('description').innerHTML = '';
+            showStage(0);
+            const cloud = document.getElementById('cloud');
+            const rains = [document.getElementById('rain1'), document.getElementById('rain2'), document.getElementById('rain3')];
+            cloud.style.display = 'none';
+            rains.forEach(r => { r.style.animation = 'none'; r.style.opacity = 0; });
+        }
+        
+        function playBeep() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+            oscillator.connect(audioCtx.destination);
+            oscillator.start();
+            setTimeout(() => oscillator.stop(), 200);
+        }
+    </script>
+</body>
+</html>
